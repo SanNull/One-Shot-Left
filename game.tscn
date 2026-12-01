@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://btpec0d647skv"]
+
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_feb5d"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_fc0e3"]
+[ext_resource type="Script" uid="uid://2t154ueb1odi" path="res://cutscene_manager.gd" id="3_7jktm"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ryrav"]
+[ext_resource type="Resource" uid="uid://dsv885hkerbea" path="res://introduction.tres" id="4_ryrav"]
+[ext_resource type="PackedScene" uid="uid://dxuo41t0dkysx" path="res://dialogue.tscn" id="5_eow3j"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7jktm"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ryrav"]
+sky_material = SubResource("ProceduralSkyMaterial_7jktm")
+
+[sub_resource type="Environment" id="Environment_eow3j"]
+background_mode = 2
+sky = SubResource("Sky_ryrav")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ioviq"]
+size = Vector3(6.755, 1, 0.965)
+
+[sub_resource type="Resource" id="Resource_j5wjh"]
+script = ExtResource("3_ryrav")
+
+[sub_resource type="Resource" id="Resource_vef74"]
+script = ExtResource("3_ryrav")
+
+[sub_resource type="Animation" id="Animation_ryrav"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LookAtBench:priority")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LookBehindBench:priority")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LookZoomBench:priority")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eow3j"]
+_data = {
+&"RESET": SubResource("Animation_ryrav")
+}
+
+[sub_resource type="Animation" id="Animation_7jktm"]
+resource_name = "Introduction"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LookAtBench:priority")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 1.8666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LookBehindBench:priority")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CutsceneManager")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 1.9000001),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [ExtResource("4_ryrav"), 2],
+"method": &"start_dialogue"
+}, {
+"args": [-1],
+"method": &"resume_dialogue"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LookZoomBench:priority")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ioviq"]
+_data = {
+&"Introduction": SubResource("Animation_7jktm")
+}
+
+[node name="Game" type="Node3D" unique_id=965600285]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1516199414]
+environment = SubResource("Environment_eow3j")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=50844214]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=257615153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_ioviq")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1791613634]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7077212, 4.4085975)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1269535236]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("1_feb5d")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="LookAtBench" type="Node3D" parent="." unique_id=1133256842]
+transform = Transform3D(-0.95806456, 0.01441206, 0.28619003, 0.1494475, 0.87727994, 0.45611987, -0.24449515, 0.47976276, -0.8426448, 2.06246, 2.479004, -1.6144495)
+script = ExtResource("2_fc0e3")
+tween_resource = SubResource("Resource_j5wjh")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="LookZoomBench" type="Node3D" parent="." unique_id=270298671]
+transform = Transform3D(-0.95806456, -0.02494854, 0.28546456, 0.1494475, 0.80648625, 0.5720536, -0.24449515, 0.5907263, -0.7689375, 2.4220033, 1.9175785, -0.6001406)
+script = ExtResource("2_fc0e3")
+tween_resource = SubResource("Resource_j5wjh")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="LookBehindBench" type="Node3D" parent="." unique_id=1646138321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7077212, 4.4085975)
+script = ExtResource("2_fc0e3")
+tween_resource = SubResource("Resource_vef74")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CutsceneManager" type="AnimationPlayer" parent="." unique_id=927692671]
+libraries/ = SubResource("AnimationLibrary_eow3j")
+libraries/Cutscene = SubResource("AnimationLibrary_ioviq")
+script = ExtResource("3_7jktm")
+
+[node name="Dialogue" parent="CutsceneManager" unique_id=21344006 instance=ExtResource("5_eow3j")]
+
+[connection signal="animation_finished" from="CutsceneManager" to="CutsceneManager" method="_on_animation_finished"]

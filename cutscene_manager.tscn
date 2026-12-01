@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dc18rsdkshr2w"]
+
+[ext_resource type="Script" uid="uid://2t154ueb1odi" path="res://cutscene_manager.gd" id="2_c1no1"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ioviq"]
+
+[node name="CutsceneManager" type="AnimationPlayer" unique_id=927692671]
+libraries/Cutscene = SubResource("AnimationLibrary_ioviq")
+script = ExtResource("2_c1no1")

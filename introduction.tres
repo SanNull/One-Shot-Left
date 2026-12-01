@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueText" format=3 uid="uid://dsv885hkerbea"]
+
+[ext_resource type="Script" uid="uid://cip3gvveli0h8" path="res://dialogueText.gd" id="1_mdclj"]
+
+[resource]
+script = ExtResource("1_mdclj")
+lines = Array[String](["ok so", "if it doesnt work out this time", "i'm really gonna do it."])
+metadata/_custom_type_script = "uid://cip3gvveli0h8"
